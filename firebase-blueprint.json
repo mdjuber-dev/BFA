@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "format": "email", "description": "Email address" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["name", "email", "role", "createdAt"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Franchise application details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID of the applicant" },
+        "franchiseId": { "type": "string", "description": "ID of the franchise" },
+        "franchiseName": { "type": "string", "description": "Name of the franchise" },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected"], "description": "Application status" },
+        "budget": { "type": "string", "description": "Investment budget range" },
+        "location": { "type": "string", "description": "Preferred location" },
+        "experience": { "type": "string", "description": "Business experience description" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission timestamp" }
+      },
+      "required": ["userId", "franchiseId", "franchiseName", "status", "budget", "location", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/applications/{applicationId}": {
+      "schema": "Application",
+      "description": "Franchise applications"
+    }
+  }
+}
